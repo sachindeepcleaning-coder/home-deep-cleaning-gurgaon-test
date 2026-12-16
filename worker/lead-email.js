@@ -42,7 +42,7 @@ export default {
     if (request.method !== "POST") {
       return json({ ok: false, error: "method_not_allowed" }, 405, origin);
     }
-    if (origin !== ALLOWED_ORIGIN) {
+    if (origin && origin !== ALLOWED_ORIGIN) { // native app sends no Origin
       return json({ ok: false, error: "origin_not_allowed" }, 403, origin);
     }
 
@@ -59,7 +59,7 @@ export default {
     const name = String(data.name || "").trim().slice(0, 100);
     const phone = String(data.phone || "").replace(/[\s-]/g, "").replace(/^(\+91|91|0)/, "");
     const bhk = String(data.bhk || "").trim().slice(0, 20);
-    const area = String(data.area || "").trim().slice(0, 100);
+    const area = String(data.area || "").trim().slice(0, 300);
 
     if (name.length < 2 || !/^[6-9]\d{9}$/.test(phone) || !bhk || area.length < 2) {
       return json({ ok: false, error: "invalid_fields" }, 400, origin);
