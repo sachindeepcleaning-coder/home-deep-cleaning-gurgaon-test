@@ -1,5 +1,5 @@
 // Lead email Worker: receives form leads from the landing page and emails
-// them via Resend. The Resend API key is a Worker secret (env.RESEND_API_KEY)
+// them via Resend. The Resend API key is a Worker secret ((env.RESEND_API_KEY || env['Resend-api-key']))
 // and never appears in the public page or this repo.
 //
 // Set the secret with a NEW Resend sending-access key made only for this
@@ -64,7 +64,7 @@ export default {
     if (name.length < 2 || !/^[6-9]\d{9}$/.test(phone) || !bhk || area.length < 2) {
       return json({ ok: false, error: "invalid_fields" }, 400, origin);
     }
-    if (!env.RESEND_API_KEY) {
+    if (!(env.RESEND_API_KEY || env['Resend-api-key'])) {
       return json({ ok: false, error: "not_configured" }, 500, origin);
     }
 
@@ -93,7 +93,7 @@ export default {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+        "Authorization": `Bearer ${(env.RESEND_API_KEY || env['Resend-api-key'])}`,
         "Content-Type": "application/json",
         "User-Agent": "lead-email-worker/1.0",
       },
