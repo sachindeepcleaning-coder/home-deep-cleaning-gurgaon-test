@@ -23,7 +23,7 @@
   "@type": "LocalBusiness",
   "name": "Home Deep Cleaning Service in Gurgaon (Test Page)",
   "description": "Home deep cleaning service in Gurgaon. Test landing page.",
-  "telephone": "+91-99999-99999",
+  "telephone": "+91-92679-05943",
   "priceRange": "₹2,500-₹6,500",
   "areaServed": { "@type": "City", "name": "Gurgaon" },
   "address": {
@@ -216,8 +216,7 @@
 <header>
   <div class="wrap header-in">
     <a class="brand" href="#top">Gurgaon<span>Clean</span> <small>(Test)</small></a>
-    <!-- TODO: replace placeholder phone number with the real number -->
-    <a class="header-call" href="tel:+919999999999">📞 Call Now</a>
+    <a class="header-call" href="tel:+919267905943">📞 Call Now</a>
   </div>
 </header>
 
@@ -239,10 +238,8 @@
           <li>✓ Free re-clean if not satisfied</li>
         </ul>
         <div class="hero-ctas">
-          <!-- TODO: replace placeholder phone number with the real number -->
-          <a class="btn btn-call" href="tel:+919999999999">📞 Call +91 99999 99999</a>
-          <!-- TODO: replace placeholder WhatsApp number with the real number -->
-          <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20home%20deep%20cleaning%20in%20Gurgaon" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+          <a class="btn btn-call" href="tel:+919267905943">📞 Call +91 92679 05943</a>
+          <a class="btn btn-wa" href="https://wa.me/919267905943?text=Hi%2C%20I%20want%20home%20deep%20cleaning%20in%20Gurgaon" target="_blank" rel="noopener">💬 WhatsApp Us</a>
         </div>
       </div>
 
@@ -276,11 +273,20 @@
                  placeholder="e.g. Sector 56, Sohna Road" required>
           <p class="error" id="err-area">Please enter your area.</p>
 
+          <!-- Honeypot: hidden from humans, bots fill it and get silently dropped -->
+          <div style="position:absolute;left:-9999px" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <button class="submit" type="submit">Request Callback →</button>
           <p class="form-note">No spam. We only call about your booking.</p>
           <div class="success" id="success" role="status">
-            ✅ Thank you! Your request is noted (demo). In the live version this
-            would send your details to the team and we would call you back shortly.
+            ✅ Thank you! Your request has been sent. We will call you back shortly.
+          </div>
+          <div class="success" id="failure" role="alert" style="background:#fdecea;border-color:#c62828;color:#b71c1c">
+            ❌ Sorry, sending failed. Please call or WhatsApp us on
+            <a href="tel:+919267905943">+91 92679 05943</a> instead.
           </div>
         </form>
       </div>
@@ -430,10 +436,8 @@
       <h2>Ready for a Spotless Home?</h2>
       <p>Book your deep cleaning slot in Gurgaon today. Starting ₹2,500.</p>
       <div class="hero-ctas">
-        <!-- TODO: replace placeholder phone number with the real number -->
-        <a class="btn btn-call" href="tel:+919999999999">📞 Call +91 99999 99999</a>
-        <!-- TODO: replace placeholder WhatsApp number with the real number -->
-        <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20home%20deep%20cleaning%20in%20Gurgaon" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+        <a class="btn btn-call" href="tel:+919267905943">📞 Call +91 92679 05943</a>
+        <a class="btn btn-wa" href="https://wa.me/919267905943?text=Hi%2C%20I%20want%20home%20deep%20cleaning%20in%20Gurgaon" target="_blank" rel="noopener">💬 WhatsApp Us</a>
       </div>
     </div>
   </section>
@@ -444,7 +448,7 @@
   <div class="wrap">
     <p><strong>GurgaonClean (Test)</strong> — Home deep cleaning service in Gurgaon.</p>
     <p>Disclaimer: This is a test landing page created for preview purposes only.
-    Prices, phone number and offers shown here are placeholders and may change.
+    Prices and offers shown here are test values and may change.
     Please confirm the final price on call before booking.</p>
     <p>© 2026 Test Page. All rights reserved.</p>
   </div>
@@ -452,10 +456,8 @@
 
 <!-- Sticky call bar, mobile only -->
 <nav class="callbar" aria-label="Quick contact">
-  <!-- TODO: replace placeholder phone number with the real number -->
-  <a class="c-call" href="tel:+919999999999">📞 Call Now</a>
-  <!-- TODO: replace placeholder WhatsApp number with the real number -->
-  <a class="c-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20home%20deep%20cleaning%20in%20Gurgaon" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="c-call" href="tel:+919267905943">📞 Call Now</a>
+  <a class="c-wa" href="https://wa.me/919267905943?text=Hi%2C%20I%20want%20home%20deep%20cleaning%20in%20Gurgaon" target="_blank" rel="noopener">💬 WhatsApp</a>
 </nav>
 
 <script>
@@ -486,16 +488,42 @@
     ok = setError('area', area.length < 2) && ok;
     if (!ok) return;
 
-    var lead = { name: name, phone: phone, bhk: bhk, area: area, source: 'google-ads-landing-test' };
+    var lead = {
+      name: name, phone: phone, bhk: bhk, area: area,
+      honeypot: document.getElementById('company').value,
+      source: 'google-ads-landing-test'
+    };
 
-    /*
-      TODO (live wiring):
-      1. Send `lead` to your lead endpoint, e.g.
-         fetch('https://YOUR-LEAD-GATEWAY.example.com/lead', {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify(lead)
-         });
+    // TODO: replace YOUR-SUBDOMAIN with the real workers.dev subdomain after
+    // deploying worker/lead-email.js (see README). The Resend API key lives
+    // only in the Worker secret, never in this public page.
+    var LEAD_ENDPOINT = "https://lead-email.YOUR-SUBDOMAIN.workers.dev";
+
+    var btn = form.querySelector('.submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    document.getElementById('failure').classList.remove('show');
+
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(lead)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || data.ok !== true) throw new Error('lead failed');
+        // Conversion event only after confirmed delivery
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'generate_lead', bhk: lead.bhk, area: lead.area });
+        document.getElementById('success').classList.add('show');
+        btn.textContent = 'Request Sent ✓';
+      })
+      .catch(function () {
+        document.getElementById('failure').classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Request Callback →';
+      });
+  });
       2. Only after the endpoint confirms success, push the conversion event:
          window.dataLayer = window.dataLayer || [];
          window.dataLayer.push({ event: 'generate_lead', bhk: lead.bhk, area: lead.area });

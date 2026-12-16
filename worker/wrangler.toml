@@ -1,0 +1,9 @@
+# Lead email Worker for the Google Ads landing page test.
+# Deploy:  cd worker && npx wrangler deploy
+# Secret:  npx wrangler secret put RESEND_API_KEY
+#          (paste a NEW Resend sending-access key created only for this
+#          Worker; never commit the key or put it in the landing page)
+name = "lead-email"
+main = "lead-email.js"
+compatibility_date = "2026-10-26"
+workers_dev = true
